@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adverbs of Frequency</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f7f8fc; --card:#fff; --card2:#f0f2f8;
+    --a1:#d97706; --a2:#e03e3e; --a3:#0891b2; --a4:#7c3aed; --a5:#ea580c;
+    --txt:#1e1b3a; --mut:#64748b; --bdr:#e2e8f0;
+    --grn:#15803d; --red:#dc2626;
+    --shad:0 2px 12px rgba(0,0,0,.07);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--txt);line-height:1.65;overflow-x:hidden;}
+
+  /* HERO */
+  .hero{background:linear-gradient(150deg,#fef9ee 0%,#f0ebff 55%,#e0f7fa 100%);border-bottom:2px solid var(--bdr);padding:64px 20px 52px;text-align:center;position:relative;overflow:hidden;}
+  .hero::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%237c3aed' fill-opacity='.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none;}
+  .hero-tag{display:inline-block;background:rgba(217,119,6,.1);color:#92400e;border:1px solid rgba(217,119,6,.3);border-radius:20px;padding:5px 16px;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;}
+  .hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800;line-height:1.1;}
+  .hero h1 em{color:var(--a4);font-style:normal;}
+  .hero p{margin:12px auto 0;color:var(--mut);font-size:1rem;max-width:520px;}
+  .nav-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:28px;}
+  .nav-pill{background:#fff;border:1.5px solid var(--bdr);color:var(--mut);padding:7px 18px;border-radius:20px;font-size:.8rem;font-weight:800;cursor:pointer;transition:all .2s;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+  .nav-pill:hover{border-color:var(--a4);color:var(--a4);transform:translateY(-2px);}
+
+  /* SECTION */
+  .section{padding:52px 20px;max-width:900px;margin:0 auto;}
+  .sec-lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:2px;font-weight:800;color:var(--mut);margin-bottom:4px;}
+  .sec-title{font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:800;margin-bottom:8px;}
+  .sec-sub{color:var(--mut);font-size:.95rem;margin-bottom:30px;}
+  .divider{height:1px;background:linear-gradient(to right,transparent,var(--bdr),transparent);max-width:900px;margin:0 auto;}
+
+  /* ── ADVERB CHART ── */
+  .adv-chart{background:#fff;border:1.5px solid var(--bdr);border-radius:20px;padding:32px 28px;box-shadow:var(--shad);}
+  .chart-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:24px;}
+  .chart-head h3{font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;color:var(--mut);}
+  .chart-hint{font-size:.75rem;color:var(--a4);font-weight:700;background:#f5f3ff;padding:4px 12px;border-radius:100px;border:1px solid #ddd6fe;}
+  .adv-row{display:grid;grid-template-columns:148px 1fr 48px;align-items:center;gap:12px;margin-bottom:8px;cursor:pointer;padding:6px 8px;border-radius:10px;transition:background .15s;}
+  .adv-row:hover{background:#f8f7ff;}
+  .adv-row.active{background:#f0ebff;}
+  .adv-word{font-weight:800;font-size:.93rem;display:flex;align-items:center;gap:7px;}
+  .speak-btn{width:22px;height:22px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.62rem;opacity:.5;transition:opacity .2s;flex-shrink:0;background:#e0e7ff;color:#4338ca;}
+  .adv-row:hover .speak-btn{opacity:1;}
+  .adv-bar-track{height:16px;background:#f1f5f9;border-radius:100px;overflow:hidden;}
+  .adv-bar-fill{height:100%;border-radius:100px;transition:width .7s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:.62rem;font-weight:800;color:#fff;}
+  .adv-pct{font-weight:800;font-size:.82rem;color:var(--mut);text-align:right;}
+  .adv-panel{display:none;background:#f8f7ff;border-radius:12px;padding:14px 18px;margin:-2px 8px 10px;border-left:3px solid var(--a4);font-size:.87rem;animation:fadeSlide .2s ease;}
+  .adv-panel.open{display:block;}
+  .panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+  .pitem{background:#fff;border:1px solid #e0d9f9;border-radius:8px;padding:8px 12px;}
+  .pitem label{font-size:.66rem;text-transform:uppercase;letter-spacing:1px;color:var(--mut);display:block;margin-bottom:2px;font-weight:800;}
+  .pitem span{font-weight:800;}
+  .pitem .es{color:var(--a4);}
+  .adv-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--bdr);}
+  .leg-item{display:flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;color:var(--mut);}
+  .leg-dot{width:10px;height:10px;border-radius:50%;}
+
+  /* CARD / FORMULA */
+  .card{background:#fff;border:1.5px solid var(--bdr);border-radius:16px;padding:24px;margin-bottom:16px;box-shadow:var(--shad);}
+  .card h3{font-weight:800;font-size:1rem;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .badge{font-size:.68rem;padding:2px 9px;border-radius:100px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;}
+  .formula{background:linear-gradient(135deg,rgba(14,165,233,.06),rgba(124,58,237,.06));border:1.5px solid rgba(124,58,237,.2);border-radius:12px;padding:16px 20px;margin:14px 0;line-height:2;}
+  .slot{display:inline-block;padding:3px 10px;border-radius:7px;font-weight:800;margin:2px;}
+  .s1{background:rgba(217,119,6,.12);color:#92400e;}
+  .s2{background:rgba(8,145,178,.12);color:#0e7490;}
+  .s3{background:rgba(124,58,237,.12);color:#6d28d9;}
+  .s4{background:rgba(234,88,12,.12);color:#c2410c;}
+  .s5{background:rgba(21,128,61,.12);color:#166534;}
+
+  /* POS VIS */
+  .pos-wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f8faff;border:1.5px solid var(--bdr);border-radius:12px;padding:14px 16px;margin:10px 0;font-size:.9rem;}
+  .pos-slot{padding:5px 14px;border-radius:8px;font-weight:800;}
+  .pos-arrow{color:#cbd5e1;font-size:1.2rem;}
+  .ok-tag{font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:100px;}
+  .ok-tag.yes{background:#dcfce7;color:#15803d;}
+  .ok-tag.no{background:#fee2e2;color:#dc2626;}
+
+  /* NOTE */
+  .note{border-radius:12px;padding:13px 16px;margin:12px 0;font-size:.88rem;display:flex;gap:10px;align-items:flex-start;}
+  .note-icon{font-size:1rem;flex-shrink:0;margin-top:2px;}
+  .note.yellow{background:#fffbeb;border:1.5px solid #fde68a;}
+  .note.red{background:#fff1f2;border:1.5px solid #fecdd3;}
+  .note.green{background:#f0fdf4;border:1.5px solid #bbf7d0;}
+  .note.purple{background:#f5f3ff;border:1.5px solid #ddd6fe;}
+  .note.blue{background:#eff6ff;border:1.5px solid #bfdbfe;}
+
+  /* EX GRID */
+  .ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:11px;margin-top:14px;}
+  .ex-card{background:#fff;border-radius:12px;padding:14px 16px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+  .ex-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.1);}
+  .ex-card .en{font-weight:700;font-size:.93rem;margin-bottom:4px;}
+  .ex-card .es{font-size:.79rem;color:var(--mut);}
+  .adv-hi{color:var(--a4);font-weight:900;}
+
+  /* COMPARE TABLE */
+  .ctable{width:100%;border-collapse:collapse;margin:14px 0;font-size:.9rem;}
+  .ctable th{background:#f8f7ff;padding:10px 14px;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);border-bottom:1.5px solid var(--bdr);}
+  .ctable td{padding:10px 14px;border-bottom:1px solid var(--bdr);}
+  .ctable tr:last-child td{border-bottom:none;}
+  .ctable tr:hover td{background:#fafafa;}
+
+  /* TABS */
+  .tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;}
+  .tab-btn{padding:8px 18px;border-radius:100px;border:1.5px solid var(--bdr);background:#fff;color:var(--mut);font-family:'Nunito',sans-serif;font-weight:800;font-size:.82rem;cursor:pointer;transition:all .2s;}
+  .tab-btn.active{background:var(--a4);color:#fff;border-color:var(--a4);box-shadow:0 4px 12px rgba(124,58,237,.25);}
+  .tab-content{display:none;}
+  .tab-content.active{display:block;animation:fadeSlide .2s ease;}
+
+  /* QA BOX */
+  .qa-box{background:#fff;border:1.5px solid var(--bdr);border-radius:12px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:border-color .2s;box-shadow:0 1px 4px rgba(0,0,0,.04);}
+  .qa-box:hover{border-color:#c4b5fd;}
+  .qa-box.open{border-color:var(--a4);}
+  .qa-q{font-weight:800;font-size:.93rem;}
+  .qa-toggle{float:right;color:var(--mut);transition:transform .2s;}
+  .qa-box.open .qa-toggle{transform:rotate(180deg);color:var(--a4);}
+  .qa-a{display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--bdr);font-size:.86rem;color:#0e7490;font-weight:700;}
+  .qa-box.open .qa-a{display:block;animation:fadeSlide .2s ease;}
+
+  /* BUILDER */
+  .builder{background:#fff;border:1.5px solid var(--bdr);border-radius:16px;padding:24px;margin:20px 0;box-shadow:var(--shad);}
+  .builder h3{font-weight:800;color:var(--a4);margin-bottom:16px;font-size:1rem;}
+  .b-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;}
+  .b-row select{background:#f8f7ff;border:1.5px solid #ddd6fe;color:var(--txt);padding:9px 14px;border-radius:10px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.9rem;cursor:pointer;transition:border-color .2s;}
+  .b-row select:focus{outline:none;border-color:var(--a4);}
+  .plus{color:var(--mut);font-size:1.3rem;font-weight:900;}
+  .b-out{background:#f8f7ff;border:1.5px solid #ddd6fe;border-radius:10px;padding:14px 18px;font-size:1.05rem;font-weight:700;min-height:50px;}
+  .b-out .hl{color:var(--a4);}
+  .b-out .hl2{color:var(--a3);}
+
+  /* GAME */
+  .quiz-game{background:linear-gradient(135deg,#f5f3ff,#e0f7fa);border:2px solid #ddd6fe;border-radius:20px;padding:30px 24px;margin:24px 0;text-align:center;}
+  .quiz-game h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--a4);margin-bottom:4px;}
+  .quiz-game p{color:var(--mut);font-size:.84rem;margin-bottom:16px;}
+  .g-word{font-family:'Syne',sans-serif;font-size:2.6rem;font-weight:800;color:var(--a4);margin:16px 0;min-height:56px;}
+  .g-opts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;}
+  .g-opt{padding:10px 22px;border-radius:100px;border:2px solid var(--bdr);background:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:.9rem;cursor:pointer;transition:all .2s;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .g-opt:hover:not(:disabled){border-color:var(--a4);color:var(--a4);}
+  .g-opt.right{border-color:var(--grn);background:#f0fdf4;color:var(--grn);}
+  .g-opt.wrong{border-color:var(--red);background:#fff1f2;color:var(--red);}
+  .g-fb{font-weight:800;font-size:.95rem;margin-top:12px;min-height:22px;}
+  .g-score{display:inline-block;background:#fff;border:1.5px solid var(--bdr);border-radius:100px;padding:4px 18px;font-size:.8rem;font-weight:800;color:var(--mut);margin-bottom:8px;}
+  .g-next{margin-top:14px;padding:9px 24px;border-radius:100px;background:var(--a4);color:#fff;border:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:.88rem;cursor:pointer;display:none;transition:all .2s;}
+  .g-next:hover{opacity:.85;transform:translateY(-1px);}
+
+  /* TEST */
+  .test-sec{background:linear-gradient(150deg,#f5f3ff 0%,#e0f7fa 100%);border-top:2px solid var(--bdr);padding:52px 20px;}
+  .test-inner{max-width:900px;margin:0 auto;}
+  .test-hd{text-align:center;margin-bottom:40px;}
+  .test-hd h2{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;margin-bottom:6px;}
+  .q-item{background:#fff;border:2px solid var(--bdr);border-radius:16px;padding:22px 24px;margin-bottom:14px;transition:border-color .3s;box-shadow:var(--shad);}
+  .q-item.correct{border-color:var(--grn);background:#f0fdf4;}
+  .q-item.wrong{border-color:var(--red);background:#fff1f2;}
+  .q-num{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--mut);font-weight:800;margin-bottom:8px;}
+  .q-text{font-weight:700;font-size:.97rem;margin-bottom:14px;line-height:1.55;}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;}
+  .opt-btn{padding:8px 18px;border-radius:8px;border:1.5px solid var(--bdr);background:#f8faff;color:var(--txt);font-family:'Nunito',sans-serif;font-weight:700;font-size:.87rem;cursor:pointer;transition:all .2s;}
+  .opt-btn:hover:not(:disabled){border-color:var(--a4);color:var(--a4);background:#f5f3ff;}
+  .opt-btn.selected{border-color:var(--a4);background:#f0ebff;color:var(--a4);}
+  .opt-btn.correct-ans{border-color:var(--grn);background:#dcfce7;color:var(--grn);}
+  .opt-btn.wrong-ans{border-color:var(--red);background:#fee2e2;color:var(--red);}
+  .opt-btn:disabled{cursor:default;}
+  .q-inp{background:#f8faff;border:1.5px solid var(--bdr);color:var(--txt);padding:9px 14px;border-radius:9px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.9rem;width:100%;max-width:420px;transition:border-color .2s;}
+  .q-inp:focus{outline:none;border-color:var(--a4);}
+  .q-inp.ok-in{border-color:var(--grn);background:#dcfce7;}
+  .q-inp.bad-in{border-color:var(--red);background:#fee2e2;}
+  .q-fb{margin-top:9px;font-size:.84rem;font-weight:800;display:none;}
+  .q-fb.show{display:block;}
+  .q-fb.ok{color:var(--grn);}
+  .q-fb.bad{color:var(--red);}
+  .ro-area{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;background:#f8f7ff;border:2px dashed #ddd6fe;border-radius:10px;padding:8px 10px;margin-bottom:8px;transition:border-color .2s;}
+  .ro-area.has-content{border-style:solid;border-color:var(--a4);}
+  .wchip{background:#fff;border:1.5px solid var(--bdr);color:var(--txt);padding:6px 12px;border-radius:7px;font-weight:800;font-size:.84rem;cursor:pointer;user-select:none;transition:all .2s;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+  .wchip:hover{border-color:var(--a4);color:var(--a4);}
+  .wchip.in-ans{background:#f0ebff;border-color:var(--a4);color:var(--a4);}
+  .check-btn{display:block;margin:32px auto 0;padding:16px 44px;background:var(--a4);color:#fff;border:none;border-radius:100px;font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;cursor:pointer;transition:all .2s;box-shadow:0 6px 20px rgba(124,58,237,.3);}
+  .check-btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(124,58,237,.35);}
+  .score-box{display:none;text-align:center;margin-top:32px;padding:38px;background:#fff;border:2px solid var(--bdr);border-radius:20px;box-shadow:var(--shad);}
+  .score-box.show{display:block;animation:popIn .4s ease;}
+  .score-big{font-family:'Syne',sans-serif;font-size:4.5rem;font-weight:800;}
+  .score-bar-wrap{height:14px;background:#f1f5f9;border-radius:100px;overflow:hidden;margin:16px auto 8px;max-width:320px;}
+  .score-bar-fill{height:100%;border-radius:100px;width:0%;transition:width 1s cubic-bezier(.4,0,.2,1);}
+  .score-msg{font-size:1.05rem;font-weight:800;margin-top:10px;}
+  .retry-btn{margin-top:16px;padding:10px 28px;border-radius:100px;border:2px solid var(--a4);background:#fff;color:var(--a4);font-family:'Nunito',sans-serif;font-weight:800;font-size:.9rem;cursor:pointer;transition:all .2s;}
+  .retry-btn:hover{background:var(--a4);color:#fff;}
+
+  @keyframes fadeSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+  @media(max-width:600px){.adv-row{grid-template-columns:110px 1fr 38px;}.b-row{flex-direction:column;align-items:flex-start;}.panel-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">📘 English Grammar — A1 · A2 · B1</div>
+  <h1>Adverbs of <em>Frequency</em></h1>
+  <p>Learn how to say <strong>how often</strong> you do things — interactive chart, examples, game &amp; test.</p>
+  <div class="nav-pills">
+    <a class="nav-pill" href="#chart">📊 Chart</a>
+    <a class="nav-pill" href="#statements">📝 Statements</a>
+    <a class="nav-pill" href="#be">🔴 Verb BE</a>
+    <a class="nav-pill" href="#questions">❓ Questions</a>
+    <a class="nav-pill" href="#beq">🟢 BE Questions</a>
+    <a class="nav-pill" href="#game">🎮 Game</a>
+    <a class="nav-pill" href="#test">🧪 Test</a>
+  </div>
+</div>
+
+<!-- ─── SECTION 1: CHART ─── -->
+<div class="section" id="chart">
+  <div class="sec-lbl">Section 1</div>
+  <div class="sec-title">📊 The Frequency Chart</div>
+  <p class="sec-sub">12 adverbs from <strong>0%</strong> to <strong>100%</strong>. Click any row to expand it. Click 🔊 to hear the pronunciation.</p>
+  <div class="adv-chart">
+    <div class="chart-head">
+      <h3>How often? — hover &amp; click each adverb</h3>
+      <span class="chart-hint">👆 Click to expand</span>
+    </div>
+    <div id="chartRows"></div>
+    <div class="adv-legend">
+      <div class="leg-item"><div class="leg-dot" style="background:#16a34a"></div>Very high (80–100%)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#eab308"></div>High (60–79%)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#f97316"></div>Medium (30–59%)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#f43f5e"></div>Low (1–29%)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#9f1239"></div>Zero (0%)</div>
+    </div>
+  </div>
+  <div class="note blue" style="margin-top:18px">
+    <span class="note-icon">💡</span>
+    <div><strong>How to read it:</strong> The longer the bar, the more often something happens. <em>Always</em> = 100% of the time. <em>Never</em> = 0% of the time.</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ─── SECTION 2: STATEMENTS ─── -->
+<div class="section" id="statements">
+  <div class="sec-lbl">Section 2</div>
+  <div class="sec-title">📝 Statements — Most Verbs</div>
+  <p class="sec-sub">How to place adverbs of frequency in a normal sentence.</p>
+
+  <div class="card">
+    <h3><span class="badge" style="background:#e0f2fe;color:#0369a1">RULE</span> Adverb goes BEFORE the main verb</h3>
+    <div class="formula">
+      <span class="slot s1">Subject</span> <span style="color:#cbd5e1">+</span>
+      <span class="slot s2">adverb of frequency</span> <span style="color:#cbd5e1">+</span>
+      <span class="slot s3">main verb</span> <span style="color:#cbd5e1">+</span>
+      <span class="slot s4">rest of sentence</span>
+    </div>
+  </div>
+
+  <div class="pos-wrap">
+    <span class="pos-slot" style="background:#fef3c7;color:#92400e">She</span>
+    <span class="pos-arrow">→</span>
+    <span class="pos-slot" style="background:#ede9fe;color:#6d28d9"><strong>always</strong></span>
+    <span class="pos-arrow">→</span>
+    <span class="pos-slot" style="background:#dbeafe;color:#1e40af">drinks</span>
+    <span class="pos-arrow">→</span>
+    <span class="pos-slot" style="background:#fef3c7;color:#92400e">coffee.</span>
+    <span class="ok-tag yes">✅ Correct</span>
+  </div>
+  <div class="pos-wrap">
+    <span class="pos-slot" style="background:#fef3c7;color:#92400e">She</span>
+    <span class="pos-arrow">→</span>
+    <span class="pos-slot" style="background:#dbeafe;color:#1e40af">drinks</span>
+    <span class="pos-arrow">→</span>
+    <span class="pos-slot" style="background:#ede9fe;color:#6d28d9"><strong>always</strong></span>
+    <span class="pos-arrow">→</span>
+    <span class="pos-slot" style="background:#fef3c7;color:#92400e">coffee.</span>
+    <span class="ok-tag no">❌ Wrong</span>
+  </div>
+
+  <div style="margin:22px 0 12px;font-size:.8rem;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:var(--mut)">Examples — click any card</div>
+  <div class="ex-grid" id="stGrid"></div>
+
+  <div class="builder" style="margin-top:26px">
+    <h3>🛠 Sentence Builder — try it yourself!</h3>
+    <div class="b-row">
+      <select id="sb-sub" onchange="buildSent()">
+        <option>I</option><option>You</option><option>He</option>
+        <option>She</option><option>We</option><option>They</option>
+      </select>
+      <span class="plus">+</span>
+      <select id="sb-adv" onchange="buildSent()">
+        <option>always</option><option>almost always</option><option>usually</option>
+        <option>generally</option><option>often</option><option>frequently</option>
+        <option>sometimes</option><option>occasionally</option><option>seldom</option>
+        <option>rarely</option><option>hardly ever</option><option>never</option>
+      </select>
+      <span class="plus">+</span>
+      <select id="sb-verb" onchange="buildSent()">
+        <option>eat breakfast</option><option>go to the gym</option>
+        <option>study English</option><option>watch movies</option>
+        <option>cook dinner</option><option>read books</option>
+        <option>drink coffee</option><option>arrive on time</option>
+        <option>take the bus</option><option>play video games</option>
+      </select>
+    </div>
+    <div class="b-out" id="sb-out"></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ─── SECTION 3: BE ─── -->
+<div class="section" id="be">
+  <div class="sec-lbl">Section 3</div>
+  <div class="sec-title">🔴 Statements with Verb <em style="color:var(--a2)">BE</em></div>
+  <p class="sec-sub">With <strong>am / is / are</strong>, the rule flips — the adverb comes <em>after</em> be.</p>
+
+  <div class="card">
+    <h3><span class="badge" style="background:#fee2e2;color:#b91c1c">RULE</span> Adverb goes AFTER the verb be</h3>
+    <div class="formula">
+      <span class="slot s1">Subject</span> <span style="color:#cbd5e1">+</span>
+      <span class="slot s5">am / is / are</span> <span style="color:#cbd5e1">+</span>
+      <span class="slot s2">adverb of frequency</span> <span style="color:#cbd5e1">+</span>
+      <span class="slot s4">adjective / noun / place</span>
+    </div>
+    <div class="note red"><span class="note-icon">⚠️</span><span>With <strong>be</strong>, the adverb comes <strong>AFTER</strong> am/is/are — not before it!</span></div>
+  </div>
+
+  <table class="ctable">
+    <thead><tr><th>✅ Correct (be + adverb)</th><th>❌ Wrong (adverb + be)</th></tr></thead>
+    <tbody>
+      <tr><td>She <strong style="color:var(--grn)">is always</strong> happy.</td><td>She <strong style="color:var(--red)">always is</strong> happy.</td></tr>
+      <tr><td>I <strong style="color:var(--grn)">am usually</strong> tired.</td><td>I <strong style="color:var(--red)">usually am</strong> tired.</td></tr>
+      <tr><td>They <strong style="color:var(--grn)">are often</strong> late.</td><td>They <strong style="color:var(--red)">often are</strong> late.</td></tr>
+      <tr><td>He <strong style="color:var(--grn)">is never</strong> rude.</td><td>He <strong style="color:var(--red)">never is</strong> rude.</td></tr>
+      <tr><td>We <strong style="color:var(--grn)">are sometimes</strong> busy.</td><td>We <strong style="color:var(--red)">sometimes are</strong> busy.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="ex-grid" id="beGrid"></div>
+
+  <div class="note yellow" style="margin-top:18px">
+    <span class="note-icon">🆚</span>
+    <div>
+      <strong>Quick Comparison:</strong><br>
+      <span style="color:var(--a3)">✦ Most verbs:</span> "She <strong>always eats</strong> salad." — adverb BEFORE verb<br>
+      <span style="color:var(--a2)">✦ Verb BE:</span> "She <strong>is always</strong> happy." — adverb AFTER be
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ─── SECTION 4: QUESTIONS ─── -->
+<div class="section" id="questions">
+  <div class="sec-lbl">Section 4</div>
+  <div class="sec-title">❓ Yes/No Questions — Most Verbs</div>
+  <p class="sec-sub">Use <strong>Do / Does</strong> to form questions. The adverb comes after the subject.</p>
+
+  <div class="card">
+    <h3><span class="badge" style="background:#ede9fe;color:#6d28d9">RULE</span> Do/Does + Subject + Adverb + Base Verb + ?</h3>
+    <div class="formula">
+      <span class="slot s3">Do / Does</span> <span style="color:#cbd5e1">+</span>
+      <span class="slot s1">Subject</span> <span style="color:#cbd5e1">+</span>
+      <span class="slot s2">adverb</span> <span style="color:#cbd5e1">+</span>
+      <span class="slot s4">base verb + …</span> <span style="color:#cbd5e1"> ?</span>
+    </div>
+    <div class="note green"><span class="note-icon">📌</span><span>Use <strong>Do</strong> → I / You / We / They &nbsp;·&nbsp; Use <strong>Does</strong> → He / She / It</span></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'td1','questions')">With DO</button>
+    <button class="tab-btn" onclick="switchTab(this,'td2','questions')">With DOES</button>
+  </div>
+  <div class="tab-content active" id="td1">
+    <div class="qa-box" onclick="toggleQA(this)"><div class="qa-q">Do you <span class="adv-hi">always</span> wake up early? <span class="qa-toggle">▼</span></div><div class="qa-a">Yes, I always wake up at 6 AM. / No, I don't always wake up early.</div></div>
+    <div class="qa-box" onclick="toggleQA(this)"><div class="qa-q">Do they <span class="adv-hi">usually</span> eat dinner together? <span class="qa-toggle">▼</span></div><div class="qa-a">Yes, they usually eat at 7 PM. / No, they don't usually eat together.</div></div>
+    <div class="qa-box" onclick="toggleQA(this)"><div class="qa-q">Do we <span class="adv-hi">often</span> have meetings on Mondays? <span class="qa-toggle">▼</span></div><div class="qa-a">Yes, we often have meetings. / No, we don't often meet on Mondays.</div></div>
+    <div class="qa-box" onclick="toggleQA(this)"><div class="qa-q">Do you <span class="adv-hi">sometimes</span> go for a walk? <span class="qa-toggle">▼</span></div><div class="qa-a">Yes, I sometimes walk in the evenings. / No, I don't usually go for walks.</div></div>
+  </div>
+  <div class="tab-content" id="td2">
+    <div class="qa-box" onclick="toggleQA(this)"><div class="qa-q">Does she <span class="adv-hi">always</span> bring her lunch? <span class="qa-toggle">▼</span></div><div class="qa-a">Yes, she always brings lunch. / No, she doesn't always bring her lunch.</div></div>
+    <div class="qa-box" onclick="toggleQA(this)"><div class="qa-q">Does he <span class="adv-hi">usually</span> work late? <span class="qa-toggle">▼</span></div><div class="qa-a">Yes, he usually works until 8. / No, he doesn't usually work late.</div></div>
+    <div class="qa-box" onclick="toggleQA(this)"><div class="qa-q">Does it <span class="adv-hi">often</span> rain here? <span class="qa-toggle">▼</span></div><div class="qa-a">Yes, it often rains in November. / No, it doesn't often rain.</div></div>
+    <div class="qa-box" onclick="toggleQA(this)"><div class="qa-q">Does she <span class="adv-hi">rarely</span> eat meat? <span class="qa-toggle">▼</span></div><div class="qa-a">Yes, she rarely eats meat. She's almost vegetarian!</div></div>
+  </div>
+
+  <div class="note yellow" style="margin-top:18px">
+    <span class="note-icon">💬</span>
+    <div>
+      <strong>Short Answers:</strong><br>
+      "Do you always study?" → <strong style="color:var(--grn)">Yes, I do.</strong> / <strong style="color:var(--red)">No, I don't.</strong><br>
+      "Does he usually run?" → <strong style="color:var(--grn)">Yes, he does.</strong> / <strong style="color:var(--red)">No, he doesn't.</strong>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ─── SECTION 5: BE QUESTIONS ─── -->
+<div class="section" id="beq">
+  <div class="sec-lbl">Section 5</div>
+  <div class="sec-title">🟢 Yes/No Questions — Verb BE</div>
+  <p class="sec-sub">Use <strong>Am / Is / Are</strong> at the start. The adverb comes after the subject.</p>
+
+  <div class="card">
+    <h3><span class="badge" style="background:#dcfce7;color:#15803d">RULE</span> Be + Subject + Adverb + Adjective/Place ?</h3>
+    <div class="formula">
+      <span class="slot s5">Am / Is / Are</span> <span style="color:#cbd5e1">+</span>
+      <span class="slot s1">Subject</span> <span style="color:#cbd5e1">+</span>
+      <span class="slot s2">adverb</span> <span style="color:#cbd5e1">+</span>
+      <span class="slot s4">adjective / noun / place</span> <span style="color:#cbd5e1"> ?</span>
+    </div>
+  </div>
+
+  <div class="qa-box" onclick="toggleQA(this)"><div class="qa-q">Is she <span class="adv-hi">always</span> tired after work? <span class="qa-toggle">▼</span></div><div class="qa-a">Yes, she is always exhausted. / No, she isn't always tired.</div></div>
+  <div class="qa-box" onclick="toggleQA(this)"><div class="qa-q">Are they <span class="adv-hi">usually</span> at home in the evenings? <span class="qa-toggle">▼</span></div><div class="qa-a">Yes, they are usually home by 6. / No, they aren't usually at home.</div></div>
+  <div class="qa-box" onclick="toggleQA(this)"><div class="qa-q">Is he <span class="adv-hi">ever</span> on time? <span class="qa-toggle">▼</span></div><div class="qa-a">Yes, he is sometimes on time. / No, he is never on time!</div></div>
+  <div class="qa-box" onclick="toggleQA(this)"><div class="qa-q">Are you <span class="adv-hi">often</span> stressed? <span class="qa-toggle">▼</span></div><div class="qa-a">Yes, I'm often stressed at work. / No, I'm not often stressed.</div></div>
+  <div class="qa-box" onclick="toggleQA(this)"><div class="qa-q">Is the bus <span class="adv-hi">usually</span> on time? <span class="qa-toggle">▼</span></div><div class="qa-a">Yes, it is usually punctual. / No, it isn't usually on time.</div></div>
+
+  <div class="note green" style="margin-top:16px">
+    <span class="note-icon">💬</span>
+    <div>
+      <strong>Short Answers:</strong><br>
+      "Is she always busy?" → <strong style="color:var(--grn)">Yes, she is.</strong> / <strong style="color:var(--red)">No, she isn't.</strong><br>
+      "Are you usually tired?" → <strong style="color:var(--grn)">Yes, I am.</strong> / <strong style="color:var(--red)">No, I'm not.</strong>
+    </div>
+  </div>
+
+  <!-- SUMMARY TABLE -->
+  <div style="margin-top:36px">
+    <div style="font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;margin-bottom:14px;">📊 Complete Summary</div>
+    <table class="ctable">
+      <thead><tr><th>Type</th><th>Formula</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong style="color:var(--a3)">Statement</strong><br><span style="font-size:.77rem;color:var(--mut)">Most verbs</span></td><td>Subj + <strong>adv</strong> + verb</td><td>She <strong style="color:var(--a4)">always</strong> eats salad.</td></tr>
+        <tr><td><strong style="color:var(--a2)">Statement</strong><br><span style="font-size:.77rem;color:var(--mut)">Verb BE</span></td><td>Subj + be + <strong>adv</strong></td><td>She <em>is</em> <strong style="color:var(--a4)">always</strong> happy.</td></tr>
+        <tr><td><strong style="color:var(--a4)">Question</strong><br><span style="font-size:.77rem;color:var(--mut)">Most verbs</span></td><td>Do/Does + subj + <strong>adv</strong> + verb?</td><td><em>Does</em> she <strong style="color:var(--a4)">always</strong> eat salad?</td></tr>
+        <tr><td><strong style="color:var(--grn)">Question</strong><br><span style="font-size:.77rem;color:var(--mut)">Verb BE</span></td><td>Be + subj + <strong>adv</strong> + adj?</td><td><em>Is</em> she <strong style="color:var(--a4)">always</strong> happy?</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ─── GAME ─── -->
+<div class="section" id="game">
+  <div class="sec-lbl">Section 6</div>
+  <div class="sec-title">🎮 Quick Game — Match the Percentage!</div>
+  <p class="sec-sub">An adverb appears. Pick the percentage that matches it best.</p>
+  <div class="quiz-game">
+    <div class="g-score" id="gScore">Score: 0</div>
+    <h3>What percentage does this adverb express?</h3>
+    <p>Choose the closest value from the options below.</p>
+    <div class="g-word" id="gWord"></div>
+    <div class="g-opts" id="gOpts"></div>
+    <div class="g-fb" id="gFb"></div>
+    <button class="g-next" id="gNext" onclick="nextRound()">Next →</button>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ─── TEST ─── -->
+<div class="test-sec" id="test">
+  <div class="test-inner">
+    <div class="test-hd">
+      <div style="font-size:2.5rem;margin-bottom:8px">🧪</div>
+      <h2>Practice <span style="color:var(--a4)">Test</span></h2>
+      <p style="color:var(--mut)">15 exercises. Answer all of them, then click <strong>Show All Results</strong>.</p>
+    </div>
+
+    <div class="q-item" id="q1"><div class="q-num">Question 1 — Multiple Choice</div><div class="q-text">She _____ eats breakfast. She does it every single day without exception.</div><div class="opts"><button class="opt-btn" onclick="pick(this,'q1','never')">never</button><button class="opt-btn" onclick="pick(this,'q1','always')">always</button><button class="opt-btn" onclick="pick(this,'q1','rarely')">rarely</button><button class="opt-btn" onclick="pick(this,'q1','sometimes')">sometimes</button></div><div class="q-fb" id="fb1"></div></div>
+
+    <div class="q-item" id="q2"><div class="q-num">Question 2 — Multiple Choice</div><div class="q-text">He is _____ late. It happens maybe once a year — almost never!</div><div class="opts"><button class="opt-btn" onclick="pick(this,'q2','always')">always</button><button class="opt-btn" onclick="pick(this,'q2','usually')">usually</button><button class="opt-btn" onclick="pick(this,'q2','rarely')">rarely</button><button class="opt-btn" onclick="pick(this,'q2','often')">often</button></div><div class="q-fb" id="fb2"></div></div>
+
+    <div class="q-item" id="q3"><div class="q-num">Question 3 — Choose the correct sentence</div><div class="q-text">Which sentence is grammatically correct?</div><div class="opts" style="flex-direction:column;align-items:flex-start"><button class="opt-btn" style="width:100%;text-align:left" onclick="pick(this,'q3','a')">a) She goes always to school by bus.</button><button class="opt-btn" style="width:100%;text-align:left" onclick="pick(this,'q3','b')">b) She always goes to school by bus.</button><button class="opt-btn" style="width:100%;text-align:left" onclick="pick(this,'q3','c')">c) Always she goes to school by bus.</button></div><div class="q-fb" id="fb3"></div></div>
+
+    <div class="q-item" id="q4"><div class="q-num">Question 4 — Multiple Choice</div><div class="q-text">_____ he usually work on weekends?</div><div class="opts"><button class="opt-btn" onclick="pick(this,'q4','Is')">Is</button><button class="opt-btn" onclick="pick(this,'q4','Does')">Does</button><button class="opt-btn" onclick="pick(this,'q4','Do')">Do</button><button class="opt-btn" onclick="pick(this,'q4','Are')">Are</button></div><div class="q-fb" id="fb4"></div></div>
+
+    <div class="q-item" id="q5"><div class="q-num">Question 5 — Type the answer</div><div class="q-text">Put the words in the correct order: <em>is / always / She / busy</em></div><input class="q-inp" type="text" id="qi5" placeholder="Type the correct sentence…" oninput="this.style.borderColor='var(--bdr)'"><div class="q-fb" id="fb5"></div></div>
+
+    <div class="q-item" id="q6"><div class="q-num">Question 6 — Multiple Choice</div><div class="q-text">They are _____ at home. They go out every single night!</div><div class="opts"><button class="opt-btn" onclick="pick(this,'q6','always')">always</button><button class="opt-btn" onclick="pick(this,'q6','often')">often</button><button class="opt-btn" onclick="pick(this,'q6','never')">never</button><button class="opt-btn" onclick="pick(this,'q6','usually')">usually</button></div><div class="q-fb" id="fb6"></div></div>
+
+    <div class="q-item" id="q7"><div class="q-num">Question 7 — Reorder the words</div><div class="q-text">Build a YES/NO question using DO:</div><div id="bank7" class="opts" style="margin-bottom:10px"></div><div id="ans7" class="ro-area" onclick="returnChip(event,'ans7','bank7')"></div><div style="font-size:.72rem;color:var(--mut);margin-bottom:6px">👆 Click words to add · click them again to remove</div><div class="q-fb" id="fb7"></div></div>
+
+    <div class="q-item" id="q8"><div class="q-num">Question 8 — Choose the correct sentence</div><div class="q-text">Which question uses DO/DOES correctly?</div><div class="opts" style="flex-direction:column;align-items:flex-start"><button class="opt-btn" style="width:100%;text-align:left" onclick="pick(this,'q8','a')">a) Do he always study at night?</button><button class="opt-btn" style="width:100%;text-align:left" onclick="pick(this,'q8','b')">b) Does he always study at night?</button><button class="opt-btn" style="width:100%;text-align:left" onclick="pick(this,'q8','c')">c) Is he always study at night?</button></div><div class="q-fb" id="fb8"></div></div>
+
+    <div class="q-item" id="q9"><div class="q-num">Question 9 — Type the answer</div><div class="q-text">Make a BE question: <em>you / are / always / tired</em></div><input class="q-inp" type="text" id="qi9" placeholder="Type the question…" oninput="this.style.borderColor='var(--bdr)'"><div class="q-fb" id="fb9"></div></div>
+
+    <div class="q-item" id="q10"><div class="q-num">Question 10 — Multiple Choice</div><div class="q-text">I _____ drink water. Only coffee — not a single drop of water!</div><div class="opts"><button class="opt-btn" onclick="pick(this,'q10','always')">always</button><button class="opt-btn" onclick="pick(this,'q10','never')">never</button><button class="opt-btn" onclick="pick(this,'q10','usually')">usually</button><button class="opt-btn" onclick="pick(this,'q10','often')">often</button></div><div class="q-fb" id="fb10"></div></div>
+
+    <div class="q-item" id="q11"><div class="q-num">Question 11 — Reorder the words</div><div class="q-text">Build a statement with a regular verb:</div><div id="bank11" class="opts" style="margin-bottom:10px"></div><div id="ans11" class="ro-area" onclick="returnChip(event,'ans11','bank11')"></div><div style="font-size:.72rem;color:var(--mut);margin-bottom:6px">👆 Click words to add · click them again to remove</div><div class="q-fb" id="fb11"></div></div>
+
+    <div class="q-item" id="q12"><div class="q-num">Question 12 — Choose the correct sentence</div><div class="q-text">Which sentence uses BE + adverb correctly?</div><div class="opts" style="flex-direction:column;align-items:flex-start"><button class="opt-btn" style="width:100%;text-align:left" onclick="pick(this,'q12','a')">a) He usually is at school on time.</button><button class="opt-btn" style="width:100%;text-align:left" onclick="pick(this,'q12','b')">b) He is usually at school on time.</button><button class="opt-btn" style="width:100%;text-align:left" onclick="pick(this,'q12','c')">c) Usually he is at school on time.</button></div><div class="q-fb" id="fb12"></div></div>
+
+    <div class="q-item" id="q13"><div class="q-num">Question 13 — Multiple Choice</div><div class="q-text">_____ they often travel by train?</div><div class="opts"><button class="opt-btn" onclick="pick(this,'q13','Does')">Does</button><button class="opt-btn" onclick="pick(this,'q13','Is')">Is</button><button class="opt-btn" onclick="pick(this,'q13','Do')">Do</button><button class="opt-btn" onclick="pick(this,'q13','Are')">Are</button></div><div class="q-fb" id="fb13"></div></div>
+
+    <div class="q-item" id="q14"><div class="q-num">Question 14 — Type the answer</div><div class="q-text">Correct the mistake: <em>"Does she is always kind?"</em></div><input class="q-inp" type="text" id="qi14" placeholder="Write the correct sentence…" oninput="this.style.borderColor='var(--bdr)'"><div class="q-fb" id="fb14"></div></div>
+
+    <div class="q-item" id="q15"><div class="q-num">Question 15 — Reorder the words</div><div class="q-text">Build a question with verb BE:</div><div id="bank15" class="opts" style="margin-bottom:10px"></div><div id="ans15" class="ro-area" onclick="returnChip(event,'ans15','bank15')"></div><div style="font-size:.72rem;color:var(--mut);margin-bottom:6px">👆 Click words to add · click them again to remove</div><div class="q-fb" id="fb15"></div></div>
+
+    <button class="check-btn" id="checkBtn" onclick="checkAll()">Show All Results 🎯</button>
+
+    <div class="score-box" id="scoreBox">
+      <div class="score-big" id="scoreBig"></div>
+      <div class="score-lbl" style="color:var(--mut)">correct out of 15</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill" id="scoreBar"></div></div>
+      <div class="score-msg" id="scoreMsg"></div>
+      <button class="retry-btn" onclick="retryTest()">🔁 Try Again</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══ ADVERB DATA ══ */
+const ADV = [
+  {w:'always',      p:100, es:'siempre',          syn:'every time',          ex:'I always brush my teeth before bed.',         clr:'#16a34a'},
+  {w:'almost always',p:95, es:'casi siempre',      syn:'nearly every time',   ex:'She almost always arrives on time.',          clr:'#22c55e'},
+  {w:'usually',     p:80,  es:'usualmente',        syn:'normally / generally',ex:'He usually walks to work.',                   clr:'#65a30d'},
+  {w:'generally',   p:75,  es:'generalmente',      syn:'usually / normally',  ex:'We generally eat at home on weekdays.',       clr:'#84cc16'},
+  {w:'often',       p:70,  es:'a menudo / seguido',syn:'frequently',          ex:'They often play soccer on Sundays.',          clr:'#ca8a04'},
+  {w:'frequently',  p:65,  es:'frecuentemente',    syn:'often',               ex:'She frequently checks her phone.',            clr:'#d97706'},
+  {w:'sometimes',   p:50,  es:'a veces',           syn:'occasionally',        ex:'We sometimes eat out on Fridays.',            clr:'#ea580c'},
+  {w:'occasionally',p:30,  es:'ocasionalmente',    syn:'from time to time',   ex:'He occasionally forgets his keys.',           clr:'#c2410c'},
+  {w:'seldom',      p:15,  es:'pocas veces',       syn:'rarely / not often',  ex:'She seldom watches TV at night.',             clr:'#dc2626'},
+  {w:'rarely',      p:10,  es:'rara vez',          syn:'seldom / hardly ever',ex:'I rarely eat fast food.',                     clr:'#e11d48'},
+  {w:'hardly ever', p:5,   es:'casi nunca',        syn:'almost never',        ex:'He hardly ever misses class.',                clr:'#be123c'},
+  {w:'never',       p:0,   es:'nunca',             syn:'not ever / not once', ex:'They never argue with each other.',           clr:'#9f1239'},
+];
+
+/* ── BUILD CHART ── */
+function buildChart() {
+  const wrap = document.getElementById('chartRows');
+  ADV.forEach((a, i) => {
+    // row
+    const row = document.createElement('div');
+    row.className = 'adv-row';
+    row.id = 'ar' + i;
+    const pctLabel = a.p > 12 ? a.p + '%' : '';
+    row.innerHTML = `
+      <div class="adv-word">
+        <button class="speak-btn" title="Hear" onclick="speak('${a.w}',event)">🔊</button>
+        ${a.w}
+      </div>
+      <div class="adv-bar-track">
+        <div class="adv-bar-fill" id="bf${i}" style="width:0%;background:linear-gradient(90deg,${a.clr}88,${a.clr})">${pctLabel}</div>
+      </div>
+      <div class="adv-pct">${a.p}%</div>`;
+    row.addEventListener('click', e => { if (!e.target.classList.contains('speak-btn')) togglePanel(i); });
+    wrap.appendChild(row);
+
+    // panel
+    const pan = document.createElement('div');
+    pan.className = 'adv-panel';
+    pan.id = 'ap' + i;
+    pan.innerHTML = `
+      <strong style="color:${a.clr}">${a.w}</strong> — happens ${a.p}% of the time
+      <div class="panel-grid">
+        <div class="pitem"><label>🇪🇸 Spanish</label><span class="es">${a.es}</span></div>
+        <div class="pitem"><label>🔁 Synonym</label><span>${a.syn}</span></div>
+        <div class="pitem" style="grid-column:1/-1"><label>📌 Example sentence</label><span>${a.ex}</span></div>
+      </div>`;
+    wrap.appendChild(pan);
+  });
+
+  // animate bars after short delay
+  setTimeout(() => {
+    ADV.forEach((a, i) => {
+      setTimeout(() => {
+        document.getElementById('bf' + i).style.width = a.p + '%';
+      }, i * 55);
+    });
+  }, 250);
+}
+
+function togglePanel(i) {
+  const isOpen = document.getElementById('ap'+i).classList.contains('open');
+  ADV.forEach((_,j) => { document.getElementById('ap'+j).classList.remove('open'); document.getElementById('ar'+j).classList.remove('active'); });
+  if (!isOpen) { document.getElementById('ap'+i).classList.add('open'); document.getElementById('ar'+i).classList.add('active'); }
+}
+
+function speak(w, e) {
+  e.stopPropagation();
+  if ('speechSynthesis' in window) {
+    const u = new SpeechSynthesisUtterance(w);
+    u.lang = 'en-US'; u.rate = 0.85;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }
+}
+
+/* ── EXAMPLE CARDS ── */
+const ST_EX = [
+  {en:'She <b class="adv-hi">always</b> drinks coffee in the morning.', es:'Ella siempre toma café por la mañana.', c:'#7c3aed'},
+  {en:'They <b class="adv-hi">often</b> play soccer on Sundays.', es:'Ellos a menudo juegan fútbol los domingos.', c:'#0891b2'},
+  {en:'He <b class="adv-hi">usually</b> walks to school.', es:'Él usualmente camina a la escuela.', c:'#16a34a'},
+  {en:'We <b class="adv-hi">sometimes</b> eat out on Fridays.', es:'A veces comemos afuera los viernes.', c:'#ea580c'},
+  {en:'I <b class="adv-hi">rarely</b> watch TV at night.', es:'Rara vez veo televisión de noche.', c:'#dc2626'},
+  {en:'She <b class="adv-hi">never</b> forgets her homework.', es:'Ella nunca olvida su tarea.', c:'#9f1239'},
+  {en:'He <b class="adv-hi">frequently</b> checks his messages.', es:'Él frecuentemente revisa sus mensajes.', c:'#d97706'},
+  {en:'They <b class="adv-hi">occasionally</b> go to the cinema.', es:'Ocasionalmente van al cine.', c:'#7c3aed'},
+];
+const BE_EX = [
+  {en:'The weather <b class="adv-hi">is usually</b> warm here.', es:'El clima aquí usualmente es cálido.', c:'#dc2626'},
+  {en:'My dog <b class="adv-hi">is always</b> hungry.', es:'Mi perro siempre tiene hambre.', c:'#e11d48'},
+  {en:'We <b class="adv-hi">are sometimes</b> busy on weekends.', es:'A veces estamos ocupados los fines de semana.', c:'#be123c'},
+  {en:'He <b class="adv-hi">is rarely</b> at home.', es:'Él raramente está en casa.', c:'#9f1239'},
+  {en:'She <b class="adv-hi">is often</b> late to meetings.', es:'Ella a menudo llega tarde a las reuniones.', c:'#dc2626'},
+  {en:'I <b class="adv-hi">am never</b> bored when I read.', es:'Nunca me aburro cuando leo.', c:'#e11d48'},
+];
+
+function buildGrid(id, data) {
+  const g = document.getElementById(id);
+  data.forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'ex-card';
+    el.style.borderLeft = `4px solid ${d.c}`;
+    el.style.border = `1.5px solid var(--bdr)`;
+    el.style.borderLeft = `4px solid ${d.c}`;
+    el.innerHTML = `<div class="en">${d.en}</div><div class="es">${d.es}</div>`;
+    el.addEventListener('click', () => { el.style.background='#faf8ff'; setTimeout(()=>el.style.background='#fff',500); });
+    g.appendChild(el);
+  });
+}
+
+/* ── SENTENCE BUILDER ── */
+function buildSent() {
+  const sub = document.getElementById('sb-sub').value;
+  const adv = document.getElementById('sb-adv').value;
+  const verb = document.getElementById('sb-verb').value;
+  document.getElementById('sb-out').innerHTML = `${sub} <span class="hl">${adv}</span> <span class="hl2">${verb}</span>.`;
+}
+
+/* ── TABS ── */
+function switchTab(btn, id) {
+  const sec = btn.closest('.section');
+  sec.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  sec.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+function toggleQA(el) { el.classList.toggle('open'); }
+
+/* ══ GAME ══ */
+let gScore = 0, gCurrent = null;
+
+function nextRound() {
+  document.getElementById('gNext').style.display = 'none';
+  document.getElementById('gFb').textContent = '';
+  const idx = Math.floor(Math.random() * ADV.length);
+  gCurrent = ADV[idx];
+  document.getElementById('gWord').textContent = gCurrent.w;
+
+  const others = ADV.filter(a => a !== gCurrent).sort(() => Math.random()-.5).slice(0,3);
+  const opts = [gCurrent, ...others].sort(() => Math.random()-.5);
+  const wrap = document.getElementById('gOpts');
+  wrap.innerHTML = '';
+  opts.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'g-opt';
+    b.textContent = o.p + '%';
+    b.addEventListener('click', () => guessGame(b, o.p));
+    wrap.appendChild(b);
+  });
+}
+
+function guessGame(btn, pct) {
+  document.querySelectorAll('.g-opt').forEach(b => b.disabled = true);
+  const fb = document.getElementById('gFb');
+  if (pct === gCurrent.p) {
+    btn.classList.add('right');
+    gScore++;
+    fb.innerHTML = `<span style="color:var(--grn)">✅ Correct! "${gCurrent.w}" = ${gCurrent.p}%</span>`;
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.g-opt').forEach(b => { if(parseInt(b.textContent)===gCurrent.p) b.classList.add('right'); });
+    fb.innerHTML = `<span style="color:var(--red)">❌ "${gCurrent.w}" = ${gCurrent.p}%, not ${pct}%</span>`;
+  }
+  document.getElementById('gScore').textContent = 'Score: ' + gScore;
+  document.getElementById('gNext').style.display = 'inline-block';
+}
+
+/* ══ TEST ══ */
+const MC = {q1:'always',q2:'rarely',q3:'b',q4:'Does',q6:'never',q8:'b',q10:'never',q12:'b',q13:'Do'};
+const TXT = {
+  5:  ['she is always busy','she is always busy.'],
+  9:  ['are you always tired?','are you always tired'],
+  14: ['is she always kind?','is she always kind']
+};
+const RO = {
+  7:  {words:['Does','he','always','arrive','on','time','?'],    ans:'does he always arrive on time ?'},
+  11: {words:['We','usually','study','English','on','Mondays','.'], ans:'we usually study english on mondays .'},
+  15: {words:['Are','they','often','tired','after','class','?'],  ans:'are they often tired after class ?'}
+};
+
+function pick(btn, qId, val) {
+  const q = document.getElementById(qId);
+  if (q.dataset.locked) return;
+  q.querySelectorAll('.opt-btn').forEach(b => { b.classList.remove('selected'); delete b.dataset.val; });
+  btn.classList.add('selected');
+  btn.dataset.val = val;
+  q.dataset.selected = val;
+}
+
+function initRO(n) {
+  const bank = document.getElementById('bank'+n);
+  bank.innerHTML = '';
+  RO[n].words.forEach(w => {
+    const c = document.createElement('button');
+    c.className = 'wchip'; c.textContent = w;
+    c.addEventListener('click', () => toAns(c, 'ans'+n));
+    bank.appendChild(c);
+  });
+  document.getElementById('ans'+n).innerHTML = '';
+  document.getElementById('ans'+n).classList.remove('has-content');
+}
+
+function toAns(chip, aid) {
+  chip.classList.add('in-ans');
+  document.getElementById(aid).appendChild(chip);
+  document.getElementById(aid).classList.add('has-content');
+}
+function returnChip(e, aid, bid) {
+  if (e.target.classList.contains('wchip')) {
+    e.target.classList.remove('in-ans');
+    document.getElementById(bid).appendChild(e.target);
+  }
+}
+function checkRO(n) {
+  const chips = [...document.getElementById('ans'+n).querySelectorAll('.wchip')];
+  return chips.map(c => c.textContent.toLowerCase()).join(' ') === RO[n].ans;
+}
+
+function checkAll() {
+  let score = 0;
+  // MC
+  Object.keys(MC).forEach(qid => {
+    const q = document.getElementById(qid); q.dataset.locked='1';
+    const sel = q.dataset.selected, cor = MC[qid];
+    const fb = document.getElementById('fb'+qid.slice(1));
+    q.querySelectorAll('.opt-btn').forEach(b => {
+      b.disabled = true;
+      if (b.dataset.val === cor) b.classList.add('correct-ans');
+      else if (b.classList.contains('selected')) b.classList.add('wrong-ans');
+    });
+    if (sel === cor) { score++; q.classList.add('correct'); fb.textContent='✅ Correct!'; fb.className='q-fb show ok'; }
+    else { q.classList.add('wrong'); fb.textContent=`❌ Correct: "${cor}"`; fb.className='q-fb show bad'; }
+  });
+  // Text
+  [5,9,14].forEach(n => {
+    const inp = document.getElementById('qi'+n); inp.disabled=true;
+    const val = inp.value.trim().toLowerCase().replace(/\s+/g,' ');
+    const q = document.getElementById('q'+n);
+    const fb = document.getElementById('fb'+n);
+    if (TXT[n].includes(val)) { score++; q.classList.add('correct'); inp.classList.add('ok-in'); fb.textContent='✅ Correct!'; fb.className='q-fb show ok'; }
+    else { q.classList.add('wrong'); inp.classList.add('bad-in'); fb.textContent=`❌ Expected: "${TXT[n][0]}"`; fb.className='q-fb show bad'; }
+  });
+  // Reorder
+  [7,11,15].forEach(n => {
+    const ok = checkRO(n);
+    const q = document.getElementById('q'+n);
+    const fb = document.getElementById('fb'+n);
+    q.querySelectorAll('.wchip').forEach(c => c.style.pointerEvents='none');
+    if (ok) { score++; q.classList.add('correct'); fb.textContent='✅ Correct!'; fb.className='q-fb show ok'; }
+    else { q.classList.add('wrong'); fb.textContent=`❌ Correct: "${RO[n].words.join(' ')}"`; fb.className='q-fb show bad'; }
+  });
+  // Score
+  const pct = Math.round(score/15*100);
+  const clr = score>=13?'var(--grn)':score>=10?'var(--a1)':score>=7?'var(--a5)':'var(--red)';
+  document.getElementById('scoreBig').textContent = score+'/15';
+  document.getElementById('scoreBig').style.color = clr;
+  document.getElementById('scoreBar').style.background = clr;
+  setTimeout(() => document.getElementById('scoreBar').style.width = pct+'%', 100);
+  document.getElementById('scoreMsg').textContent = score===15?'🏆 Perfect score! Outstanding!':score>=12?'🌟 Excellent! You really know your adverbs!':score>=9?'👍 Good job! Review the ones you missed.':score>=6?'📚 Keep studying! Read the rules again.':'💪 Don\'t give up! Review the examples and try again.';
+  document.getElementById('scoreBox').classList.add('show');
+  document.getElementById('scoreBox').scrollIntoView({behavior:'smooth',block:'center'});
+  const btn = document.getElementById('checkBtn');
+  btn.disabled=true; btn.style.opacity='0.5';
+}
+
+function retryTest() {
+  document.querySelectorAll('.q-item').forEach(q => {
+    q.classList.remove('correct','wrong');
+    delete q.dataset.selected; delete q.dataset.locked;
+    q.querySelectorAll('.opt-btn').forEach(b => { b.disabled=false; b.classList.remove('selected','correct-ans','wrong-ans'); delete b.dataset.val; });
+    q.querySelectorAll('.q-inp').forEach(i => { i.disabled=false; i.value=''; i.classList.remove('ok-in','bad-in'); i.style.borderColor='var(--bdr)'; });
+    q.querySelectorAll('.q-fb').forEach(f => { f.className='q-fb'; f.textContent=''; });
+  });
+  [7,11,15].forEach(n => initRO(n));
+  const sb = document.getElementById('scoreBox');
+  sb.classList.remove('show');
+  document.getElementById('scoreBar').style.width='0%';
+  const btn = document.getElementById('checkBtn');
+  btn.disabled=false; btn.style.opacity='1';
+  document.getElementById('test').scrollIntoView({behavior:'smooth'});
+}
+
+/* ── INIT ── */
+buildChart();
+buildGrid('stGrid', ST_EX);
+buildGrid('beGrid', BE_EX);
+buildSent();
+[7,11,15].forEach(n => initRO(n));
+nextRound();
+
+document.querySelectorAll('.nav-pill[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+</script>
+</body>
+</html>
